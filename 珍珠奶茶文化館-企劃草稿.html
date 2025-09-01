@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇麗灣珍奶文化館</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .flow-step {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+        .flow-arrow {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            color: #FFD166;
+            z-index: 0;
+        }
+        @media (max-width: 767px) {
+            .flow-step {
+                width: 100px;
+                height: 100px;
+                font-size: 0.875rem;
+            }
+             .flow-arrow {
+                top: 100%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-[#073B4C]">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-[#073B4C]">奇麗灣<span class="gradient-text">珍奶文化館</span></h1>
+            <a href="#contact" class="bg-[#FF6B6B] text-white font-bold py-2 px-4 rounded-full hover:bg-opacity-90 transition duration-300">立即洽談</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Hero Section -->
+        <section class="text-center my-12 md:my-20">
+            <h2 class="text-4xl md:text-6xl font-black mb-4">您的宜蘭行程<span class="gradient-text">新亮點</span></h2>
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">告別走馬看花，用深度文化體驗，為您的行程創造前所未有的高滿意度與社群話題。</p>
+            <div class="mt-8 md:mt-12 w-full max-w-4xl mx-auto rounded-xl overflow-hidden shadow-xl">
+                <img src="https://www.kilibay.com.tw/wp-content/uploads/2018/08/8744-8744-3000_orig.jpg" alt="DIY Bubble Tea Experience">
+            </div>
+        </section>
+
+        <!-- The Challenge Section -->
+        <section class="my-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold">您的團隊是否也面臨這些困境？</h3>
+                <p class="text-slate-500 mt-2">傳統觀光行程正在失去吸引力。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FF6B6B]">⚠️</div>
+                    <h4 class="text-xl font-bold mb-2">景點同質性高</h4>
+                    <p class="text-slate-600">行程缺乏記憶點，難以吸引回頭客。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FFD166]">😴</div>
+                    <h4 class="text-xl font-bold mb-2">旅客體驗疲乏</h4>
+                    <p class="text-slate-600">靜態參觀無法滿足現代旅客的互動需求。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#06D6A0]">📸</div>
+                    <h4 class="text-xl font-bold mb-2">社群零互動</h4>
+                    <p class="text-slate-600">行程平淡，旅客缺乏分享動機。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#118AB2]">📉</div>
+                    <h4 class="text-xl font-bold mb-2">利潤競爭激烈</h4>
+                    <p class="text-slate-600">削價競爭導致利潤空間不斷壓縮。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Solution Section -->
+        <section class="bg-white rounded-lg shadow-lg p-8 md:p-12 my-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4">我們的解決方案：<br>為您的行程<span class="gradient-text">注入新活力</span></h3>
+                    <p class="text-slate-600 mb-6 text-lg">奇麗灣是全台唯一結合「珍奶文化」、「環保建築」與「DIY手作」的觀光工廠，提供一站式解決方案，將行程的每個痛點轉化為亮點。</p>
+                     <div class="space-y-4">
+                        <p class="flex items-center"><span class="text-2xl text-[#06D6A0] mr-3">✓</span> <strong class="mr-2">獨家內容:</strong> 創造市場差異化，無法被複製。</p>
+                        <p class="flex items-center"><span class="text-2xl text-[#06D6A0] mr-3">✓</span> <strong class="mr-2">互動體驗:</strong> 提高旅客滿意度與參與感。</p>
+                        <p class="flex items-center"><span class="text-2xl text-[#06D6A0] mr-3">✓</span> <strong class="mr-2">社群話題:</strong> 激發旅客主動分享，創造免費宣傳。</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="visitorChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIY Process Section -->
+        <section class="my-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold">核心產品：最受歡迎的珍奶DIY體驗</h3>
+                <p class="text-slate-500 mt-2">一個讓旅客從無到有，親手創造回憶的過程。</p>
+            </div>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-0 relative">
+                <div class="flex flex-col items-center relative mb-12 md:mb-0">
+                    <div class="flow-step bg-[#118AB2]">1. 親手揉製珍珠</div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                    <div class="flow-arrow block md:hidden">↓</div>
+                </div>
+                <div class="flex flex-col items-center relative mb-12 md:mb-0 md:mx-8">
+                    <div class="flow-step bg-[#06D6A0]">2. 古法熬煮珍珠</div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                    <div class="flow-arrow block md:hidden">↓</div>
+                </div>
+                <div class="flex flex-col items-center relative mb-12 md:mb-0">
+                    <div class="flow-step bg-[#FFD166] text-[#073B4C]">3. 黃金比例調茶</div>
+                    <div class="flow-arrow hidden md:block">→</div>
+                    <div class="flow-arrow block md:hidden">↓</div>
+                </div>
+                 <div class="flex flex-col items-center relative md:ml-8">
+                    <div class="flow-step bg-[#FF6B6B]">4. 完成專屬珍奶</div>
+                </div>
+            </div>
+            <div class="mt-12 w-full max-w-4xl mx-auto rounded-xl overflow-hidden shadow-xl">
+                <img src="https://www.kilibay.com.tw/wp-content/uploads/2020/07/1154-1154_orig-1.jpg" alt="成品珍珠奶茶">
+            </div>
+        </section>
+
+        <!-- Venue Rental Section -->
+        <section class="my-16">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold">多元場地租借服務</h3>
+                <p class="text-slate-500 mt-2">滿足您所有企業、教育與團體活動的需求。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#118AB2]">📊</div>
+                    <h4 class="text-xl font-bold mb-2">會議室</h4>
+                    <p class="text-slate-600">設備齊全，適合企業簡報、內部培訓。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#06D6A0]">👩‍🏫</div>
+                    <h4 class="text-xl font-bold mb-2">多功能教室</h4>
+                    <p class="text-slate-600">靈活運用，適用於教學課程、手作活動。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FFD166]">🎤</div>
+                    <h4 class="text-xl font-bold mb-2">簡報室</h4>
+                    <p class="text-slate-600">專業投影，提供最佳的簡報展示環境。</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center transform hover:scale-105 transition duration-300">
+                    <div class="text-5xl mb-4 text-[#FF6B6B]">🍽️</div>
+                    <h4 class="text-xl font-bold mb-2">特色餐廳</h4>
+                    <p class="text-slate-600">寬敞用餐空間，適合團體餐會、慶功宴。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partnership Advantage Section -->
+        <section class="my-16">
+             <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold">合作優勢：數據證明您的正確選擇</h3>
+                <p class="text-slate-500 mt-2">導入奇麗灣行程，能顯著提升關鍵營運指標。</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-8 md:p-12">
+                 <div class="chart-container h-96 md:h-[450px]">
+                    <canvas id="kpiChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages and Contact Section -->
+        <section id="contact" class="my-16 bg-cover bg-center rounded-lg shadow-xl" style="background-image: linear-gradient(rgba(7, 59, 76, 0.8), rgba(7, 59, 76, 0.8)), url('https://placehold.co/1200x600/118AB2/ffffff?text=Bubble+Tea+Tour+with+Tours');">
+            <div class="p-8 md:p-16 text-white text-center">
+                 <h3 class="text-3xl md:text-4xl font-bold mb-4">多樣化合作方案</h3>
+                <p class="text-slate-200 max-w-2xl mx-auto mb-8">我們提供最彈性與客製化的合作方案，滿足您的多元需求。</p>
+
+                <div class="mb-12">
+                    <h4 class="text-2xl font-bold mb-4 text-[#FFD166]">旅遊套裝方案</h4>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
+                        <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">方案一：核心體驗</h5>
+                            <p>入館參觀 + 珍奶DIY體驗</p>
+                        </div>
+                         <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">方案二：美味升級</h5>
+                            <p>核心體驗 + 特色午餐/下午茶</p>
+                        </div>
+                         <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">方案三：滿載而歸</h5>
+                            <p>核心體驗 + 精選伴手禮組合</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-2xl font-bold mb-4 text-[#FFD166]">場地租借方案</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto text-left">
+                        <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">會議室</h5>
+                            <p>適合企業簡報、內部培訓</p>
+                        </div>
+                        <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">多功能教室</h5>
+                            <p>適合教學課程、手作活動</p>
+                        </div>
+                        <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">簡報室</h5>
+                            <p>專業投影，提供最佳簡報環境</p>
+                        </div>
+                        <div class="bg-white/20 p-6 rounded-lg backdrop-blur-sm">
+                            <h5 class="font-bold text-xl mb-2 text-[#FFD166]">特色餐廳</h5>
+                            <p>寬敞用餐空間，適合團體聚餐</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <h4 class="text-2xl font-bold mt-12 mb-2">立即聯繫，共創下一個熱門行程！</h4>
+                <p class="mb-6 text-slate-300">讓我們一起為旅客創造難忘的旅程</p>
+
+                <div class="text-lg">
+                    <p><strong>聯絡人:</strong> 黃吉廷</p>
+                    <p><strong>電話:</strong> 0912096090</p>
+                    <p><strong>電子郵件:</strong> ghiting76914@gmail.com</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    
+    <footer class="text-center py-6 bg-white border-t">
+        <p class="text-slate-500">&copy; 2025 奇麗灣珍奶文化館. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const wrapLabel = (label, maxLength) => {
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+
+        const energeticPlayfulPalette = {
+            coral: '#FF6B6B',
+            yellow: '#FFD166',
+            green: '#06D6A0',
+            blue: '#118AB2',
+            darkBlue: '#073B4C'
+        };
+
+        // Visitor Demographic Chart
+        const visitorCtx = document.getElementById('visitorChart').getContext('2d');
+        const visitorData = {
+            labels: ['親子家庭', '學生團體', '企業團建', '國際旅客'],
+            datasets: [{
+                label: '旅客佔比',
+                data: [45, 25, 20, 10],
+                backgroundColor: [
+                    energeticPlayfulPalette.coral,
+                    energeticPlayfulPalette.yellow,
+                    energeticPlayfulPalette.green,
+                    energeticPlayfulPalette.blue,
+                ],
+                borderColor: '#fff',
+                borderWidth: 4,
+                hoverOffset: 8
+            }]
+        };
+        new Chart(visitorCtx, {
+            type: 'doughnut',
+            data: visitorData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: energeticPlayfulPalette.darkBlue,
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans TC', sans-serif"
+                            }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: '客群分析：誰最愛我們的體驗？',
+                        color: energeticPlayfulPalette.darkBlue,
+                        font: {
+                            size: 18,
+                            weight: 'bold',
+                            family: "'Noto Sans TC', sans-serif"
+                        },
+                        padding: {
+                            bottom: 20
+                        }
+                    },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+
+        // KPI Improvement Chart
+        const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+        const kpiData = {
+            labels: ['旅客滿意度 (%)', '社群分享率 (%)', '行程利潤率 (%)'],
+            datasets: [
+                {
+                    label: '一般傳統行程',
+                    data: [75, 15, 12],
+                    backgroundColor: 'rgba(255, 209, 102, 0.7)', // yellow
+                    borderColor: energeticPlayfulPalette.yellow,
+                    borderWidth: 2,
+                    borderRadius: 5,
+                },
+                {
+                    label: '加入奇麗灣行程後',
+                    data: [92, 45, 20],
+                    backgroundColor: 'rgba(6, 214, 160, 0.7)', // green
+                    borderColor: energeticPlayfulPalette.green,
+                    borderWidth: 2,
+                    borderRadius: 5,
+                }
+            ]
+        };
+        new Chart(kpiCtx, {
+            type: 'bar',
+            data: kpiData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                           color: energeticPlayfulPalette.darkBlue,
+                           font: { family: "'Noto Sans TC', sans-serif" }
+                        }
+                    },
+                    y: {
+                         grid: {
+                            display: false
+                        },
+                        ticks: {
+                           color: energeticPlayfulPalette.darkBlue,
+                           font: { 
+                                size: 14,
+                                family: "'Noto Sans TC', sans-serif" 
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                         labels: {
+                            color: energeticPlayfulPalette.darkBlue,
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans TC', sans-serif"
+                            }
+                        }
+                    },
+                     title: {
+                        display: true,
+                        text: '導入前後關鍵指標（KPI）比較',
+                        color: energeticPlayfulPalette.darkBlue,
+                        font: {
+                            size: 18,
+                            weight: 'bold',
+                            family: "'Noto Sans TC', sans-serif"
+                        },
+                        padding: {
+                            bottom: 20
+                        }
+                    },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
